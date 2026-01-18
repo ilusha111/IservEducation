@@ -1,4 +1,5 @@
 from tkinter import *
+from tkinter import messagebox
 
 class App:
     def __init__(self):
@@ -57,3 +58,25 @@ class App:
         self.__window.title(self._name_app)
         self.start_form()
         self.__window.mainloop()
+
+    def valid_info(self, name, phone, password, repeat_password):
+
+        if len(name) == 0 or len(phone) == 0 or len(password) == 0 or len(repeat_password) == 0:
+            message_little = "Ошибка валидации"
+            message_info = "Одно или несколько полей не заполнены!"
+            messagebox.showinfo(message_title, message_info)
+
+        elif not name.isalpha():
+            message_title = "Ошибка валидации"
+            message_info = "Имя должно состоять только из буквеных символов!"
+            messagebox.showinfo(message_title, message_info)
+
+        elif not phone.isdigit():
+            message_title = "Ошибка валидации"
+            message_info = "Номер телефона должен состоять только из цифр!"
+            messagebox.showinfo(message_title, message_info)
+
+        elif password != repeat_password:
+            message_title = "Ошибка валидации"
+            message_info = "Пароли не совпадают!"
+            messagebox.showinfo(message_title, message_info)
